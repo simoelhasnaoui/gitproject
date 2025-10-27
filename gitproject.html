@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>git project</title>
+
+  <!-- Petit style intégré -->
+  <style>
+    :root{
+      --bg: #f7f7fb;
+      --card: #ffffff;
+      --text: #222;
+      --accent: #2b7cff;
+      --radius: 12px;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+
+    body{
+      margin: 0;
+      padding: 32px;
+      background: linear-gradient(180deg,var(--bg),#e9eef9 100%);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      align-items: start;
+      min-height: 100vh;
+    }
+
+    .card{
+      background: var(--card);
+      padding: 20px;
+      border-radius: var(--radius);
+      box-shadow: 0 6px 20px rgba(30,40,60,0.08);
+      width: 100%;
+      max-width: 720px;
+    }
+
+    header h1{
+      margin: 0 0 8px 0;
+      font-size: 1.6rem;
+    }
+
+    p.lead{
+      margin: 0 0 16px 0;
+      color: #444d66;
+    }
+
+    .actions{
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    button{
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .btn-primary{
+      background: var(--accent);
+      color: white;
+    }
+
+    .btn-secondary{
+      background: #eef2ff;
+      color: #1b2a55;
+    }
+
+    footer{
+      margin-top: 18px;
+      font-size: 0.85rem;
+      color: #6b7280;
+    }
+
+    /* Simple responsive tweak */
+    @media (max-width:480px){
+      body{ padding: 18px; }
+      .card{ padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="card" role="main">
+    <header>
+      <h1>Bonjour — page HTML simple</h1>
+      <p class="lead">Exemple minimal avec HTML, CSS et un petit script JavaScript.</p>
+    </header>
+
+    <!-- Section de contenu -->
+    <section>
+      <p>Clique sur le bouton pour afficher un message, ou tape quelque chose dans le champ et envoie-le.</p>
+
+      <div>
+        <input id="textInput" type="text" placeholder="Tape un message..." style="padding:8px;border-radius:8px;border:1px solid #d6dbef;width:60%;max-width:300px"/>
+        <div class="actions">
+          <button class="btn-primary" id="showBtn">Afficher un message</button>
+          <button class="btn-secondary" id="sendBtn">Envoyer</button>
+        </div>
+      </div>
+
+      <div id="output" style="margin-top:14px;"></div>
+    </section>
+
+    <footer>
+      <small>Fait avec ❤ — copie ce code dans <code>index.html</code> et ouvre-le dans ton navigateur.</small>
+    </footer>
+  </main>
+
+  <!-- JavaScript simple -->
+  <script>
+    // Récupère les éléments
+    const showBtn = document.getElementById('showBtn');
+    const sendBtn = document.getElementById('sendBtn');
+    const input = document.getElementById('textInput');
+    const output = document.getElementById('output');
+
+    // Au clic, affiche une alerte simple
+    showBtn.addEventListener('click', () => {
+      alert('Bonjour ! Ceci est un message JavaScript.');
+    });
+
+    // Envoie le texte dans la zone de sortie
+    sendBtn.addEventListener('click', () => {
+      const text = input.value.trim();
+      if(!text){
+        output.innerHTML = '<em style="color:#c0392b">Le champ est vide — tape quelque chose.</em>';
+        return;
+      }
+      // Ajoute le message au DOM
+      const p = document.createElement('p');
+      p.textContent = 'Tu as envoyé : ' + text;
+      output.prepend(p); // ajoute en haut
+      input.value = ''; // vide le champ
+    });
+
+    // Permet d'envoyer avec Enter
+    input.addEventListener('keydown', (e) => {
+      if(e.key === 'Enter'){
+        sendBtn.click();
+      }
+    });
+  </script>
+</body>
+</html>
